@@ -1,3 +1,4 @@
+import time
 import httpx
 from typing import List, Dict, Any, Tuple
 from backend.config import settings
@@ -23,6 +24,7 @@ def format_context(chunks: List[Dict[str, Any]]) -> str:
     return "\n\n".join(context_parts)
 
 FALLBACK_MODELS = [
+    "openrouter/free",
     "nvidia/nemotron-3-super-120b-a12b:free",
     "google/gemma-4-26b-a4b-it:free",
     "nvidia/nemotron-3.5-lightning:free",
@@ -79,8 +81,9 @@ MARKSHEET CONTEXT:
             models_to_try.append(fb)
             
     url = f"{settings.OPENROUTER_BASE_URL}/chat/completions"
+    rate_limited = False
     
-    for model_name in models_to_try:
+    for idx, model_name in enumerate(models_to_try):
         payload = {
             "model": model_name,
             "messages": messages,
@@ -113,8 +116,14 @@ MARKSHEET CONTEXT:
                     return answer, sources
                 else:
                     logger.warning(f"LLM model {model_name} returned status {response.status_code}: {response.text[:200]}")
+                    if response.status_code == 429:
+                        rate_limited = True
+                        if idx < len(models_to_try) - 1:
+                            time.sleep(1.5)
         except Exception as e:
             logger.warning(f"LLM model {model_name} request error: {e}")
             
     logger.error("All candidate LLM models failed.")
+    if rate_limited:
+        return "OpenRouter free-tier rate limit reached (HTTP 429). Please wait a minute and try again, or switch to another model/API key.", []
     return "The AI service is temporarily unavailable. Please try again in a moment.", []
