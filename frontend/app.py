@@ -12,14 +12,9 @@ if str(ROOT_DIR) not in sys.path:
 import streamlit as st
 import httpx
 
-# Sync Streamlit secrets to os.environ so all backend modules can access them
-try:
-    if hasattr(st, "secrets"):
-        for k, v in st.secrets.items():
-            if isinstance(v, str) and k not in os.environ:
-                os.environ[k] = v
-except Exception:
-    pass
+# Sync Streamlit secrets into os.environ and backend settings on each run
+from backend.config import refresh_streamlit_secrets
+refresh_streamlit_secrets()
 
 # Import backend services directly for robust, zero-latency in-memory execution
 import importlib
