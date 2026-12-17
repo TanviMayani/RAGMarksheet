@@ -14,7 +14,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     OPENROUTER_API_KEY: str = ""
-    OPENROUTER_LLM_MODEL: str = "nvidia/nemotron-3.5-lightning:free"
+    OPENROUTER_LLM_MODEL: str = "openrouter/free"
     OPENROUTER_EMBEDDING_MODEL: str = "liquid/lfm2.5-embedding-350m"
     OPENROUTER_BASE_URL: str = "https://openrouter.ai/api/v1"
     

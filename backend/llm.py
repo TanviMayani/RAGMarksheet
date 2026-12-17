@@ -25,7 +25,6 @@ def format_context(chunks: List[Dict[str, Any]]) -> str:
 
 FALLBACK_MODELS = [
     "openrouter/free",
-    "nvidia/nemotron-3-super-120b-a12b:free",
     "google/gemma-4-26b-a4b-it:free",
     "nvidia/nemotron-3.5-lightning:free",
 ]
