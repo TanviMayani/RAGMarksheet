@@ -1,4 +1,4 @@
-import fitz  # PyMuPDF
+import pymupdf as fitz
 from typing import List, Dict, Any
 from backend.ocr import ocr_image, is_ocr_available
 from backend.logger import logger

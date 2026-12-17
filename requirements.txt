@@ -5,6 +5,7 @@ python-multipart
 python-dotenv
 pymupdf
 chromadb
+tokenizers>=0.23.0,<1.0.0
 openai
 pydantic
 pydantic-settings
